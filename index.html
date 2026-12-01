@@ -88,22 +88,27 @@ h2.title { font-family: var(--serif); font-weight: 200; font-size: 44px; line-he
 .stat:nth-last-child(-n+3) { border-bottom: 0; }
 .stat .fig { font-family: var(--serif); font-weight: 200; font-size: 56px; line-height: 1; color: var(--ink); height: 56px; display: flex; align-items: center; justify-content: center; }
 .stat .fig svg { width: 34px; height: 34px; stroke-width: 1.2; }
-.stat h3 { font-family: var(--serif); font-weight: 400; font-size: 23px; color: var(--ink); margin: 14px 0 4px; }
-.stat p { font-size: 13px; color: var(--soft); }
+.stat h3 { font-family: var(--serif); font-weight: 400; font-size: 23px; color: var(--ink); margin: 0 0 16px; }
+.stat p { font-size: 13px; color: var(--soft); margin-top: 14px; }
 
-/* What I bring: dark, tiered */
-.bring { background: var(--dark); color: #fff; padding: var(--sec) 0 calc(var(--sec) + 4px); }
-.bring h2.title { color: #f2f2f2; }
-.bring .sub { color: #9a9ca2; }
-.tiers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 18px; margin-top: 48px; }
-.tier { display: grid; grid-template-rows: 104px auto auto; }
-.tier .barwrap { display: flex; align-items: flex-end; border-bottom: 1px solid #34363b; }
-.tier .bar { width: 100%; height: var(--h); background: var(--c); display: flex; align-items: flex-start; padding: 8px 10px; font-size: 11px; color: #cfd0d3; transition: height .35s ease, filter .25s; }
-.tier:nth-child(4) .bar { color: var(--ink); }
-.tier:hover .bar { filter: brightness(1.25); }
-.tier h3 { font-family: var(--serif); font-weight: 300; font-size: 24px; line-height: 1.2; color: #f2f2f2; margin: 18px 0 8px; }
-.tier p { font-size: 13.5px; color: #a7a9ae; padding-right: 10px; }
-.tiers.pre .bar { height: 6px; }
+/* What I bring: three layers, then the full stack */
+.bring { padding: var(--sec) 0; border-bottom: 1px solid var(--line); }
+.layers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 44px; }
+.lay { background: var(--band); border: 1px solid var(--line); padding: 26px 22px 28px; display: flex; flex-direction: column; transition: border-color .3s; }
+.lay:hover { border-color: #cfcfd2; }
+.lay .n { font-size: 12px; letter-spacing: .08em; color: var(--soft); font-variant-numeric: tabular-nums; }
+.lay h3 { font-family: var(--serif); font-weight: 300; font-size: 25px; line-height: 1.15; color: var(--ink); margin: 6px 0 0; min-height: 2.3em; }
+.lay svg { display: block; width: 100%; max-width: 168px; height: auto; margin: 34px auto 30px; overflow: visible; }
+.lay p { font-size: 13.5px; color: var(--muted); }
+.lay.total { background: #f1f1f2; }
+/* Each layer starts merged in the middle, then splits to its own height (--y) */
+.ly { transform: translateY(30px); transition: transform 1s cubic-bezier(.2, .75, .15, 1); }
+.ly polygon { fill: #fff; fill-opacity: .6; stroke: #2b2b2b; stroke-width: .7; stroke-linejoin: round; transition: fill .7s ease, fill-opacity .7s ease; }
+.layers.go .ly { transform: translateY(var(--y)); transition-delay: var(--d); }
+.layers.go .ly.on polygon { fill: var(--g, #cbcbce); fill-opacity: 1; transition-delay: calc(var(--d) + .55s); }
+.layers.go .lay:hover .ly { transition-delay: 0s; transition-duration: .45s; }
+.layers.go .lay:hover .ly.on { transform: translateY(calc(var(--y) - 9px)); }
+.layers.go .total:hover .ly { transform: translateY(var(--y2)); }
 
 /* Story */
 .story { padding: var(--sec) 0; }
@@ -249,7 +254,7 @@ footer .redact b { color: #fff; font-weight: 600; }
 /* Reveal */
 .reveal { opacity: 0; transform: translateY(12px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; transition: none; } .nav { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ly, .ly polygon { transition: none !important; } html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; transition: none; } .nav { transition: none; } }
 .print-only { display: none; }
 
 /* Responsive */
@@ -276,7 +281,7 @@ footer .redact b { color: #fff; font-weight: 600; }
   .stat:nth-child(2n) { border-right: 0; }
   .stat:nth-last-child(-n+3) { border-bottom: 1px solid var(--line); }
   .stat:nth-last-child(-n+2) { border-bottom: 0; }
-  .tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 18px; }
+  .layers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .phases { grid-template-columns: minmax(0, 1fr); }
   .phase .chev, .phase:first-child .chev { clip-path: none; }
   .outcomes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -289,7 +294,9 @@ footer .redact b { color: #fff; font-weight: 600; }
   .wrap { padding: 0 18px; }
   .bio h1 { font-size: 46px; }
   .bio .tagline { font-size: 21px; }
-  .stats, .tiers { grid-template-columns: minmax(0, 1fr); }
+  .stats, .layers { grid-template-columns: minmax(0, 1fr); }
+  .lay h3 { min-height: 0; }
+  .lay svg { margin: 24px auto 22px; }
   .stat { border-right: 0 !important; border-bottom: 1px solid var(--line) !important; }
   .stat:last-child { border-bottom: 0 !important; }
   .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -387,8 +394,8 @@ footer .redact b { color: #fff; font-weight: 600; }
       </div>
       <div class="brings">
         <span class="lbl">What I bring:</span>
-        <a href="#bring">Strategy that lands</a><i>·</i>
         <a href="#bring">Comfort in ambiguity</a><i>·</i>
+        <a href="#bring">Strategy that lands</a><i>·</i>
         <a href="#bring">Commercial instinct</a><i>·</i>
         <a href="#bring">Total commitment</a>
       </div>
@@ -408,12 +415,12 @@ footer .redact b { color: #fff; font-weight: 600; }
   <div class="wrap">
     <h2 class="title reveal">Headlines</h2>
     <div class="stats">
-      <div class="stat reveal"><div class="fig"><i data-lucide="globe"></i></div><h3>International</h3><p>London · 2 years NYC</p></div>
-      <div class="stat reveal"><div class="fig"><i data-lucide="languages"></i></div><h3>Bilingual</h3><p>Technical and commercial</p></div>
-      <div class="stat reveal"><div class="fig" data-count="6">6</div><h3>Resilient</h3><p>Complex <span class="nw">multi-million</span> transformations</p></div>
-      <div class="stat reveal"><div class="fig" data-count="4">4</div><h3><span class="nw">Forward-deployed</span></h3><p><span class="nw">AI-led</span> workflow solutions</p></div>
-      <div class="stat reveal"><div class="fig" data-count="5">5</div><h3>Commercial</h3><p><span class="nw">Value-based</span> strategies</p></div>
-      <div class="stat reveal"><div class="fig" data-count="7">7</div><h3><span class="nw">Hands-on</span></h3><p>Digital products to production</p></div>
+      <div class="stat reveal"><h3>International</h3><div class="fig"><i data-lucide="globe"></i></div><p>London · 2 years NYC</p></div>
+      <div class="stat reveal"><h3>Bilingual</h3><div class="fig"><i data-lucide="languages"></i></div><p>Technical and commercial</p></div>
+      <div class="stat reveal"><h3>Resilient</h3><div class="fig" data-count="6">6</div><p>Complex <span class="nw">multi-million</span> transformations</p></div>
+      <div class="stat reveal"><h3><span class="nw">Forward-deployed</span></h3><div class="fig" data-count="4">4</div><p><span class="nw">AI-led</span> workflow solutions</p></div>
+      <div class="stat reveal"><h3>Commercial</h3><div class="fig" data-count="5">5</div><p><span class="nw">Value-based</span> strategies</p></div>
+      <div class="stat reveal"><h3><span class="nw">Hands-on</span></h3><div class="fig" data-count="7">7</div><p>Digital products to production</p></div>
     </div>
   </div>
 </section>
@@ -421,16 +428,20 @@ footer .redact b { color: #fff; font-weight: 600; }
 <section class="bring screen-only" id="bring">
   <div class="wrap">
     <h2 class="title reveal">What I bring</h2>
-    <p class="sub reveal">Each one builds on the last, from the first conversation to the finished result.</p>
-    <div class="tiers pre" id="tiers">
-      <div class="tier" style="--h:34px; --c:#2a2c31"><div class="barwrap"><div class="bar">01</div></div>
-        <h3>Strategy that lands</h3><p>I can sit with senior stakeholders on the ‘why’ and then work with the engineers on the ‘how’.</p></div>
-      <div class="tier" style="--h:56px; --c:#3d4046"><div class="barwrap"><div class="bar">02</div></div>
-        <h3>Comfort in ambiguity</h3><p>New markets, new technology, undefined problems: that's where I do my best work.</p></div>
-      <div class="tier" style="--h:78px; --c:#585b62"><div class="barwrap"><div class="bar">03</div></div>
-        <h3>Commercial instinct</h3><p>Value cases, headcount models, vendor negotiations, profitable accounts. I think like an owner.</p></div>
-      <div class="tier" style="--h:100px; --c:#e9e9ea"><div class="barwrap"><div class="bar">04</div></div>
-        <h3>Total commitment</h3><p>When I take something on, I throw everything at getting a great outcome even when it's tough.</p></div>
+    <p class="sub reveal">Three strengths I bring to every engagement, stacked together by total commitment.</p>
+    <div class="layers" id="layers">
+      <div class="lay reveal" style="--d:0s"><span class="n">01</span><h3>Comfort in ambiguity</h3>
+        <svg viewBox="0 -12 200 164" aria-hidden="true"><g class="ly" style="--y:60px"><polygon points="100,0 190,45 100,90 10,45"/></g><g class="ly" style="--y:30px"><polygon points="100,0 190,45 100,90 10,45"/></g><g class="ly on" style="--y:0px"><polygon points="100,0 190,45 100,90 10,45"/></g></svg>
+        <p>New markets, new technology, undefined problems: that's where I do my best work.</p></div>
+      <div class="lay reveal" style="--d:.15s"><span class="n">02</span><h3>Strategy that lands</h3>
+        <svg viewBox="0 -12 200 164" aria-hidden="true"><g class="ly" style="--y:60px"><polygon points="100,0 190,45 100,90 10,45"/></g><g class="ly on" style="--y:30px"><polygon points="100,0 190,45 100,90 10,45"/></g><g class="ly" style="--y:0px"><polygon points="100,0 190,45 100,90 10,45"/></g></svg>
+        <p>I can sit with senior stakeholders on the ‘why’ and then work with the engineers on the ‘how’.</p></div>
+      <div class="lay reveal" style="--d:.3s"><span class="n">03</span><h3>Commercial instinct</h3>
+        <svg viewBox="0 -12 200 164" aria-hidden="true"><g class="ly on" style="--y:60px"><polygon points="100,0 190,45 100,90 10,45"/></g><g class="ly" style="--y:30px"><polygon points="100,0 190,45 100,90 10,45"/></g><g class="ly" style="--y:0px"><polygon points="100,0 190,45 100,90 10,45"/></g></svg>
+        <p>Value cases, headcount models, vendor negotiations, profitable accounts. I think like an owner.</p></div>
+      <div class="lay total reveal" style="--d:.5s"><span class="n">01 + 02 + 03</span><h3>Total commitment</h3>
+        <svg viewBox="0 -12 200 164" aria-hidden="true"><g class="ly on" style="--y:46px; --y2:60px; --g:#b3b3b7"><polygon points="100,0 190,45 100,90 10,45"/></g><g class="ly on" style="--y:30px; --y2:30px; --g:#c3c3c6"><polygon points="100,0 190,45 100,90 10,45"/></g><g class="ly on" style="--y:14px; --y2:0px; --g:#d5d5d7"><polygon points="100,0 190,45 100,90 10,45"/></g></svg>
+        <p>When I take something on, I throw everything at getting a great outcome even when it's tough.</p></div>
     </div>
   </div>
 </section>
@@ -668,9 +679,9 @@ footer .redact b { color: #fff; font-weight: 600; }
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); revObs.unobserve(en.target); } });
     }, { rootMargin: '0px 0px -8% 0px' });
     document.querySelectorAll('.reveal').forEach(function (el) { revObs.observe(el); });
-    // The tier bars rise when the section comes into view
-    var tiers = document.getElementById('tiers');
-    new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { tiers.classList.remove('pre'); o.disconnect(); } }, { threshold: .35 }).observe(tiers);
+    // The layer stacks split apart and fill when the section comes into view
+    var layers = document.getElementById('layers');
+    new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { layers.classList.add('go'); o.disconnect(); } }, { threshold: .3 }).observe(layers);
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var figObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -685,7 +696,7 @@ footer .redact b { color: #fff; font-weight: 600; }
     document.querySelectorAll('[data-count]').forEach(function (el) { figObs.observe(el); });
   } else {
     nav.classList.add('show');
-    document.getElementById('tiers').classList.remove('pre');
+    document.getElementById('layers').classList.add('go');
     document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
   }
   window.addEventListener('beforeprint', function () { document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); }); });
