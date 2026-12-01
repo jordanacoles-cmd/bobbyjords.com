@@ -71,7 +71,7 @@ h2.title { font-family: var(--serif); font-weight: 200; font-size: 44px; line-he
 .brings > a { text-decoration: none; color: var(--body); border-bottom: 1px solid #cfcfcf; padding-bottom: 1px; transition: border-color .2s, color .2s; }
 .brings > a:hover { color: var(--ink); border-color: var(--ink); }
 .brings > i { color: #c4c4c4; font-style: normal; }
-.portrait { aspect-ratio: 4 / 5; overflow: hidden; background: #e9e9e9; }
+.portrait { aspect-ratio: 4 / 5; overflow: hidden; background: #e9e9e9; border-radius: 10px; }
 .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; display: block; filter: grayscale(1) contrast(1.04); }
 
 /* Dark strip */
@@ -273,7 +273,7 @@ footer .redact b { color: #fff; font-weight: 600; }
 @media (max-width: 860px) {
   .hero { padding: 32px 0 48px; }
   .hero .wrap, .story .wrap, .proud .head { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .portrait { max-width: 200px; order: -1; }
+  .portrait { width: 150px; max-width: 100%; aspect-ratio: 1; border-radius: 50%; order: -1; }
   .brings { flex-wrap: wrap; white-space: normal; }
   .bio h1 { font-size: 54px; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
