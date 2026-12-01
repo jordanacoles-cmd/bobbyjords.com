@@ -10,228 +10,286 @@
 <meta property="og:title" content="Jordan Coles">
 <meta property="og:description" content="Consultant who delivers complex transformations and impactful workflow solutions for large-caps.">
 <meta property="og:image" content="https://bobbyjords.com/assets/jordan-coles.webp">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23585b62'/%3E%3Ctext x='16' y='21.5' font-family='Georgia,serif' font-size='15' fill='white' text-anchor='middle'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23111'/%3E%3Ctext x='16' y='21.5' font-family='Georgia,serif' font-size='15' fill='white' text-anchor='middle'%3EJC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,200;6..72,300;6..72,400&display=swap">
 <style>
 :root {
-  --ink: #1c1d1f;
+  --ink: #17181a;
   --body: #2b2b2b;
-  --muted: #666666;
-  --faint: #999999;
+  --muted: #666;
+  --faint: #9a9a9a;
   --band: #fafafa;
-  --line: #e6e6e6;
+  --line: #e4e4e4;
   --chip: #585b62;
-  --paper: #ffffff;
-  --serif: "Newsreader", "Georgia", serif;
+  --dark: #111214;
+  --paper: #fff;
+  --serif: "Newsreader", Georgia, serif;
   --sans: "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
-  --wrap: 1080px;
-  color-scheme: light;
+  --wrap: 1120px;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 64px; }
-body { margin: 0; background: var(--paper); color: var(--body); font: 15px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--paper); color: var(--body); font: 14.5px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
-p { margin: 0; }
-.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
-.serif { font-family: var(--serif); font-weight: 300; }
-.nw { white-space: nowrap; }
+p { margin: 0; text-wrap: pretty; }
+li { text-wrap: pretty; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
+.eyebrow { font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: #8a8a8a; }
+h2.title { font-family: var(--serif); font-weight: 200; font-size: 44px; line-height: 1.12; letter-spacing: -.01em; color: var(--ink); margin: 0; text-align: center; }
+.sub { text-align: center; color: var(--muted); max-width: 560px; margin: 12px auto 0; }
 
-/* Navigation */
-.nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+/* Nav */
+.nav { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 56px; }
-.nav .brand { font-family: var(--serif); font-size: 20px; font-weight: 400; text-decoration: none; color: var(--ink); white-space: nowrap; }
-.nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
-.nav ul a { text-decoration: none; font-size: 13.5px; color: var(--faint); transition: color .2s; }
+.brand { font-family: var(--serif); font-size: 21px; font-weight: 300; text-decoration: none; color: var(--ink); letter-spacing: .01em; }
+.nav ul { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
+.nav ul a { text-decoration: none; font-size: 13px; color: var(--faint); transition: color .2s; }
 .nav ul a:hover, .nav ul a.active { color: var(--ink); }
-.btn { display: inline-flex; align-items: center; gap: 8px; font: 500 13.5px var(--sans); text-decoration: none; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--ink); color: var(--paper); background: var(--ink); white-space: nowrap; transition: background .2s, color .2s; }
-.btn:hover { background: var(--paper); color: var(--ink); }
-.btn.ghost { background: var(--paper); color: var(--ink); border-color: var(--line); }
+.btn { display: inline-flex; align-items: center; gap: 8px; font: 500 13px var(--sans); text-decoration: none; padding: 9px 16px; border-radius: 6px; border: 1px solid var(--ink); color: #fff; background: var(--ink); white-space: nowrap; transition: background .2s, color .2s, border-color .2s; }
+.btn:hover { background: #fff; color: var(--ink); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: #cfcfcf; }
 .btn.ghost:hover { border-color: var(--ink); }
-.btn svg { width: 16px; height: 16px; }
+.btn svg { width: 15px; height: 15px; }
 
 /* Hero */
-.hero { padding: 56px 0 48px; }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 56px; align-items: center; }
-.eyebrow { font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
-.hero h1 { font-family: var(--serif); font-weight: 300; font-size: 56px; line-height: 1.05; letter-spacing: -.01em; color: var(--ink); margin: 10px 0 14px; }
-.hero .tagline { font-family: var(--serif); font-weight: 300; font-size: 25px; line-height: 1.3; color: var(--ink); }
-.hero .intro { margin-top: 16px; color: var(--muted); max-width: 560px; }
-.hero .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-.hero .meta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 18px; font-size: 13.5px; color: var(--muted); }
-.hero .meta span, .hero .meta a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+.hero { padding: 72px 0 80px; overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+.hero h1 { font-family: var(--serif); font-weight: 200; font-size: 84px; line-height: .98; letter-spacing: -.02em; color: var(--ink); margin: 14px 0 20px; }
+.hero .tagline { font-family: var(--serif); font-weight: 300; font-size: 27px; line-height: 1.3; color: var(--ink); max-width: 560px; }
+.hero .intro { margin-top: 18px; color: var(--muted); max-width: 520px; font-size: 15px; }
+.hero .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.hero .meta { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 22px; font-size: 13px; color: var(--muted); }
+.hero .meta a, .hero .meta > span { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
 .hero .meta a:hover { color: var(--ink); }
-.hero .meta svg { width: 15px; height: 15px; }
-.portrait { background: var(--band); border-radius: 2px; overflow: hidden; aspect-ratio: 4 / 4.2; }
-.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; filter: saturate(.85); }
+.hero .meta svg { width: 14px; height: 14px; }
+.visual { position: relative; }
+.portrait { position: relative; z-index: 1; aspect-ratio: 4 / 4.6; overflow: hidden; background: #e9e9e9; }
+.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; display: block; filter: grayscale(1) contrast(1.04); }
+.portrait::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(0,0,0,.18)); }
+.stackdeco { position: absolute; z-index: 2; left: -58px; bottom: -34px; width: 190px; opacity: .95; pointer-events: none; }
+.stackdeco svg { width: 100%; height: auto; display: block; }
 
-/* Sections */
-section { padding: 56px 0; }
-section.band { background: var(--band); }
-.sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 26px; }
-.sec-head .num { font-size: 12.5px; color: var(--faint); font-variant-numeric: tabular-nums; }
-.sec-head h2 { font-family: var(--serif); font-weight: 300; font-size: 34px; line-height: 1.15; margin: 0; color: var(--ink); }
+/* Isometric layers */
+.iso .l { fill: none; stroke: #c8c8c8; stroke-width: 1; }
+.iso .l.a { fill: rgba(120,122,128,.38); stroke: #9c9ea3; }
+.iso.onwhite .l.f { fill: #fff; }
+
+/* Dark places strip */
+.places { background: var(--dark); color: #fff; padding: 22px 0; }
+.places .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 38px; }
+.places .lbl { font-size: 11px; font-weight: 600; letter-spacing: .06em; color: #fff; opacity: .55; }
+.places > .wrap > span.pl { font-family: var(--serif); font-weight: 300; font-size: 17px; letter-spacing: .12em; text-transform: uppercase; color: #e9e9e9; }
 
 /* Headlines */
-.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.tile { background: var(--paper); border: 1px solid var(--line); border-radius: 2px; padding: 18px 20px 20px; transition: border-color .2s, transform .2s; }
-.tile:hover { border-color: #cfcfcf; transform: translateY(-2px); }
-.tile .n { font-size: 12px; color: var(--faint); }
-.tile .big { display: flex; align-items: baseline; gap: 10px; margin-top: 6px; }
-.tile .fig { font-family: var(--serif); font-weight: 300; font-size: 40px; line-height: 1; color: var(--ink); font-variant-numeric: lining-nums; }
-.tile h3 { font-family: var(--serif); font-weight: 400; font-size: 22px; margin: 0; color: var(--ink); }
-.tile p { margin-top: 6px; font-size: 14px; color: var(--muted); }
-.tile .ico { width: 34px; height: 34px; display: inline-grid; place-items: center; background: var(--chip); color: #fff; border-radius: 2px; }
-.tile .ico svg { width: 18px; height: 18px; }
-
-/* Story */
-.story { display: grid; gap: 0; }
-.story .row { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 24px; padding: 16px 0; border-top: 1px solid var(--line); transition: color .3s; color: var(--muted); }
-.story .row:last-child { border-bottom: 1px solid var(--line); }
-.story .row.active, .story .row:hover { color: var(--body); }
-.story .yr { font-family: var(--serif); font-size: 22px; font-weight: 300; color: var(--ink); line-height: 1.2; }
-.story .row b { font-weight: 600; color: var(--ink); }
-.story .row p { max-width: 760px; }
+.heads { background: var(--band); padding: 64px 0 60px; border-bottom: 1px solid var(--line); }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stat { text-align: center; padding: 26px 20px 30px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); }
+.stat:nth-child(3n) { border-right: 0; }
+.stat:nth-last-child(-n+3) { border-bottom: 0; }
+.stat .fig { font-family: var(--serif); font-weight: 200; font-size: 56px; line-height: 1; color: var(--ink); height: 56px; display: flex; align-items: center; justify-content: center; font-variant-numeric: lining-nums; }
+.stat .fig svg { width: 34px; height: 34px; stroke-width: 1.2; color: var(--ink); }
+.stat h3 { font-family: var(--serif); font-weight: 400; font-size: 23px; color: var(--ink); margin: 14px 0 4px; }
+.stat p { font-size: 13px; color: #767676; }
 
 /* Proudest */
-.proud { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 48px; align-items: center; margin-top: 44px; }
-.flow { background: var(--band); border: 1px solid var(--line); border-radius: 2px; padding: 28px 24px; }
-.flow .lane { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-.flow .step { border: 1px solid #d5d5d5; background: var(--paper); border-radius: 2px; padding: 10px 10px 12px; font-size: 12.5px; color: var(--muted); position: relative; }
-.flow .step b { display: block; font-family: var(--serif); font-weight: 400; font-size: 16px; color: var(--ink); margin-bottom: 2px; }
-.flow .before .step { background: transparent; border-style: dashed; color: var(--faint); }
-.flow .before .step b { color: var(--faint); }
-.flow .label { font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin: 0 0 8px; }
-.flow .arrow { text-align: center; color: var(--faint); margin: 12px 0; font-size: 12.5px; }
-.flow .arrow svg { width: 16px; height: 16px; vertical-align: -3px; }
-.flow .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-.flow .tags span { font-size: 12px; padding: 3px 8px; background: var(--chip); color: #fff; border-radius: 2px; }
-.proud h3 { font-family: var(--serif); font-weight: 300; font-size: 28px; line-height: 1.2; margin: 0 0 12px; color: var(--ink); }
+.proud { padding: 88px 0; }
+.proud .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center; }
+.panel { background: var(--band); padding: 40px 36px; position: relative; }
+.card { background: #fff; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 30px rgba(0,0,0,.07); padding: 20px 22px 22px; font-size: 13px; }
+.card .ttl { font-weight: 600; color: var(--ink); font-size: 14px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.card .ttl em { font-style: normal; font-weight: 500; font-size: 11px; color: #fff; background: var(--chip); padding: 2px 8px; border-radius: 3px; }
+.field { margin-bottom: 12px; }
+.field label { display: block; font-size: 11.5px; color: var(--ink); font-weight: 600; margin-bottom: 4px; }
+.field .in { border: 1px solid #d9d9dc; border-radius: 5px; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; color: #777; background: #fff; }
+.field .in svg { width: 14px; height: 14px; color: #888; }
+.tog { width: 30px; height: 17px; border-radius: 9px; background: var(--chip); position: relative; flex: none; }
+.tog::after { content: ""; position: absolute; right: 2px; top: 2px; width: 13px; height: 13px; border-radius: 50%; background: #fff; }
+.card .out { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.card .out > span { font-size: 11.5px; padding: 3px 9px; background: #f0f0f1; border-radius: 3px; color: #444; }
+.panel .cap { text-align: center; font-size: 11px; color: var(--faint); margin-top: 14px; letter-spacing: .04em; }
+.proud h3 { font-family: var(--serif); font-weight: 200; font-size: 38px; line-height: 1.15; color: var(--ink); margin: 12px 0 18px; letter-spacing: -.01em; }
 .proud p { color: var(--muted); }
-.proud p + p { margin-top: 10px; }
+.proud p + p { margin-top: 12px; }
+
+/* Story */
+.story { background: var(--band); padding: 88px 0; border-top: 1px solid var(--line); }
+.story .wrap { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 64px; }
+.story .lead h2 { font-family: var(--serif); font-weight: 200; font-size: 44px; line-height: 1.1; color: var(--ink); margin: 0 0 14px; letter-spacing: -.01em; }
+.story .lead p { color: var(--muted); }
+.steps { display: grid; }
+.step { display: grid; grid-template-columns: 22px 92px minmax(0, 1fr); gap: 0 14px; padding: 20px 0; border-top: 1px solid var(--line); color: #737373; transition: color .3s; }
+.step:last-child { border-bottom: 1px solid var(--line); }
+.step .sq { width: 10px; height: 10px; background: #d2d2d4; margin-top: 8px; transition: background .3s; }
+.step .yr { font-family: var(--serif); font-size: 21px; font-weight: 300; color: inherit; line-height: 1.3; }
+.step b { font-weight: 600; color: inherit; }
+.step.active, .step:hover { color: var(--body); }
+.step.active .sq, .step:hover .sq { background: var(--chip); }
+.step.active .yr, .step:hover .yr { color: var(--ink); }
+.step.active b, .step:hover b { color: var(--ink); }
 
 /* What I bring */
-.bring { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
-.bring .item .ico { width: 38px; height: 38px; display: grid; place-items: center; background: var(--chip); color: #fff; border-radius: 2px; margin-bottom: 14px; }
-.bring .item .ico svg { width: 20px; height: 20px; }
-.bring h3 { font-size: 15px; font-weight: 600; margin: 0 0 4px; color: var(--ink); }
-.bring p { font-size: 14px; color: var(--muted); }
+.bring { padding: 96px 0; }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 48px; }
+.bcard { background: var(--band); padding: 22px 22px 26px; transition: transform .25s, box-shadow .25s; }
+.bcard:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,.06); }
+.bcard .n { font-size: 11.5px; color: var(--ink); }
+.bcard h3 { font-family: var(--serif); font-weight: 300; font-size: 25px; line-height: 1.15; color: var(--ink); margin: 2px 0 0; }
+.bcard .iso { display: block; width: 118px; height: auto; margin: 22px auto 24px; }
+.bcard p { font-size: 13.5px; color: var(--muted); }
+.bcard p b { display: block; color: var(--ink); font-weight: 600; font-size: 13px; margin-bottom: 4px; }
 
 /* Experience */
-.role { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 28px; padding: 22px 0; border-top: 1px solid var(--line); }
+.exp { padding: 88px 0 72px; border-top: 1px solid var(--line); }
+.role { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 32px; padding: 26px 0; border-top: 1px solid var(--line); }
+.exp .roles { margin-top: 44px; }
 .role:last-of-type { border-bottom: 1px solid var(--line); }
-.role .side h3 { font-family: var(--serif); font-weight: 400; font-size: 21px; margin: 0; color: var(--ink); line-height: 1.2; }
-.role .side .title { font-weight: 500; color: var(--ink); margin-top: 4px; font-size: 14px; }
-.role .side .where { color: var(--muted); font-size: 13.5px; margin-top: 2px; }
-.role .side .when { color: var(--faint); font-size: 13px; margin-top: 6px; font-variant-numeric: tabular-nums; }
-.role .intro { color: var(--muted); margin-bottom: 10px; }
-.role ul { margin: 0; padding-left: 18px; display: grid; gap: 7px; }
-.role li { padding-left: 2px; }
-.role li::marker { color: var(--faint); }
+.role .side h3 { font-family: var(--serif); font-weight: 400; font-size: 23px; margin: 0; color: var(--ink); line-height: 1.2; }
+.role .side .title { font-weight: 500; color: var(--ink); margin-top: 5px; font-size: 13.5px; }
+.role .side .where { color: var(--muted); font-size: 13px; margin-top: 2px; }
+.role .side .when { color: var(--faint); font-size: 12.5px; margin-top: 8px; font-variant-numeric: tabular-nums; }
+.role .intro { color: var(--muted); margin-bottom: 12px; }
+.role ul { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 9px; }
+.role li { padding-left: 18px; position: relative; }
+.role li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; background: #c6c6c9; }
 .role li b { font-weight: 600; color: var(--ink); }
-.edu { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 28px; padding: 18px 0 0; }
-.edu .k { font-family: var(--serif); font-size: 21px; color: var(--ink); }
+.edu { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 32px; padding: 22px 0 0; }
+.edu .k { font-family: var(--serif); font-size: 23px; color: var(--ink); }
 
 /* Skills */
-.skills { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 28px; padding: 16px 0; border-top: 1px solid var(--line); }
+.skillsec { background: var(--band); padding: 72px 0; border-top: 1px solid var(--line); }
+.skills { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 32px; padding: 18px 0; border-top: 1px solid var(--line); }
+.skillsec .rows { margin-top: 36px; }
 .skills:last-child { border-bottom: 1px solid var(--line); }
-.skills h3 { font-family: var(--serif); font-weight: 400; font-size: 21px; margin: 0; color: var(--ink); }
+.skills h3 { font-family: var(--serif); font-weight: 400; font-size: 23px; margin: 0; color: var(--ink); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chips span { font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 2px; background: var(--paper); color: var(--body); }
+.chips > span { font-size: 12.5px; padding: 5px 11px; border: 1px solid #dcdcde; border-radius: 3px; background: #fff; color: var(--body); }
 
-/* Next */
-#next p.lead { font-family: var(--serif); font-weight: 300; font-size: 26px; line-height: 1.35; color: var(--ink); max-width: 860px; }
+/* Next (dark moment) */
+.next { background: var(--dark); color: #fff; padding: 96px 0; }
+.next .eyebrow { color: #8b8d93; text-align: center; }
+.next p.lead { font-family: var(--serif); font-weight: 200; font-size: 34px; line-height: 1.32; color: #f2f2f2; max-width: 880px; margin: 18px auto 0; text-align: center; letter-spacing: -.005em; }
+.next .mini { margin-top: 36px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.next .btn { background: #fff; color: var(--ink); border-color: #fff; }
+.next .btn:hover { background: transparent; color: #fff; }
+.next .btn.ghost { background: transparent; color: #fff; border-color: #55575c; }
+.next .btn.ghost:hover { border-color: #fff; }
 
 /* Beyond */
-.beyond { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-.pass { background: var(--paper); border: 1px solid var(--line); border-radius: 2px; padding: 20px 16px; text-align: center; }
-.pass .ico { width: 44px; height: 44px; margin: 0 auto 12px; display: grid; place-items: center; background: var(--chip); color: #fff; border-radius: 2px; }
-.pass .ico svg { width: 22px; height: 22px; }
-.pass h3 { font-size: 14.5px; font-weight: 600; margin: 0 0 4px; color: var(--ink); }
-.pass p { font-size: 13px; color: var(--muted); }
-.beyond-note { margin-top: 18px; color: var(--muted); }
+.beyond { padding: 96px 0; }
+.pgrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; margin-top: 48px; }
+.pass { text-align: center; }
+.pass .ico { width: 46px; height: 46px; margin: 0 auto 16px; display: grid; place-items: center; background: var(--chip); color: #fff; border-radius: 3px; }
+.pass .ico svg { width: 22px; height: 22px; stroke-width: 1.5; }
+.pass h3 { font-size: 14.5px; font-weight: 500; margin: 0 0 4px; color: var(--ink); }
+.pass p { font-size: 13px; color: #767676; }
+.beyond .note { text-align: center; margin-top: 40px; font-family: var(--serif); font-weight: 300; font-size: 21px; color: var(--ink); }
 
 /* Footer */
-footer { padding: 28px 0 36px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
-footer .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: start; }
-footer .redact { max-width: 640px; }
-footer .redact b { color: var(--ink); font-weight: 600; }
-footer .links { display: flex; gap: 16px; }
-footer a { text-decoration: none; }
-footer a:hover { color: var(--ink); }
+footer { background: var(--dark); color: #9a9ca2; padding: 32px 0 38px; font-size: 12.5px; }
+footer .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: start; }
+footer .redact { max-width: 660px; line-height: 1.6; }
+footer .redact b { color: #fff; font-weight: 600; }
+footer .links { display: flex; gap: 18px; }
+footer a { text-decoration: none; } footer a:hover { color: #fff; }
 
-/* Gentle reveal */
-.reveal { opacity: 0; transform: translateY(10px); transition: opacity .6s ease, transform .6s ease; }
+/* Reveal */
+.reveal { opacity: 0; transform: translateY(12px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; transition: none; } .tile:hover { transform: none; } }
-
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; transition: none; } .bcard:hover { transform: none; } }
 .print-only { display: none; }
+.nw { white-space: nowrap; }
 
 /* Responsive */
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .nav ul { display: none; }
-  .hero .wrap, .proud { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .portrait { max-width: 340px; aspect-ratio: 1 / 1; }
-  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .bring { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .beyond { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hero { padding: 40px 0 56px; }
+  .hero .wrap, .proud .wrap, .story .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .hero h1 { font-size: 60px; }
+  .visual { max-width: 380px; }
+  .stackdeco { left: auto; right: -18px; width: 150px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat:nth-child(3n) { border-right: 1px solid var(--line); }
+  .stat:nth-child(2n) { border-right: 0; }
+  .stat:nth-last-child(-n+3) { border-bottom: 1px solid var(--line); }
+  .stat:nth-last-child(-n+2) { border-bottom: 0; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .role, .edu, .skills { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  h2.title, .story .lead h2 { font-size: 36px; }
+  .next p.lead { font-size: 27px; }
 }
 @media (max-width: 560px) {
-  .wrap { padding: 0 16px; }
-  .hero h1 { font-size: 42px; }
-  .hero .tagline { font-size: 21px; }
-  .sec-head h2 { font-size: 28px; }
-  .tiles, .bring { grid-template-columns: minmax(0, 1fr); }
-  .beyond { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .story .row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .flow .lane { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wrap { padding: 0 18px; }
+  .hero h1 { font-size: 48px; }
+  .hero .tagline { font-size: 22px; }
+  .stats, .cards { grid-template-columns: minmax(0, 1fr); }
+  .stat { border-right: 0 !important; border-bottom: 1px solid var(--line) !important; }
+  .stat:last-child { border-bottom: 0 !important; }
+  .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .step { grid-template-columns: 18px minmax(0, 1fr); }
+  .step .yr { grid-column: 2; }
+  .step p { grid-column: 2; }
   .nav .btn span { display: none; }
   footer .wrap { grid-template-columns: minmax(0, 1fr); }
+  .proud h3 { font-size: 30px; }
+  .panel { padding: 22px 16px; }
 }
 
-/* Print: a one-page CV, no cover letter */
-@page { size: A4; margin: 11mm 13mm; }
+/* Print: a single A4 page, no cover letter */
+@page { size: A4; margin: 10mm 12mm; }
 @media print {
-  html, body { font-size: 8.7pt; line-height: 1.28; }
-  .nav, .hero, #headlines, #story, #bring, #next, #beyond, footer, .screen-only { display: none !important; }
+  html, body { font-size: 8.45pt; line-height: 1.27; background: #fff; }
+  .screen-only, .nav { display: none !important; }
   .print-only { display: block; }
   .reveal { opacity: 1 !important; transform: none !important; }
-  section { padding: 0; }
-  section.band { background: none; }
   .wrap { max-width: none; padding: 0; }
-  .print-head h1 { font-family: var(--serif); font-weight: 400; font-size: 22pt; margin: 0; color: var(--ink); line-height: 1.05; }
-  .print-head .tag { font-family: var(--serif); font-size: 11.5pt; color: var(--ink); margin-top: 2pt; }
-  .print-head .contact { font-size: 8.6pt; color: var(--muted); margin-top: 3pt; }
+  .exp, .skillsec { padding: 0; border: 0; background: none; }
+  .print-head h1 { font-family: var(--serif); font-weight: 200; font-size: 30pt; line-height: 1; letter-spacing: -.01em; margin: 0; color: var(--ink); }
+  .print-head .tag { font-family: var(--serif); font-weight: 300; font-size: 12pt; color: var(--ink); margin-top: 3pt; }
+  .print-head .contact { font-size: 8.4pt; color: var(--muted); margin-top: 3pt; }
   .print-head .contact a { text-decoration: none; }
-  .print-h { font: 600 9pt var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); border-bottom: .6pt solid var(--ink); padding-bottom: 2pt; margin: 9pt 0 5pt; }
-  .sec-head { display: none; }
-  .role, .edu, .skills { grid-template-columns: 40mm minmax(0, 1fr); gap: 4mm; padding: 4pt 0; border: 0 !important; }
+  .pheads { display: grid !important; grid-template-columns: 1fr 1fr 1.05fr 1.5fr 1fr 1fr; margin: 8pt 0 2pt; border-top: .6pt solid #cfcfcf; border-bottom: .6pt solid #cfcfcf; background: #f6f6f6; }
+  .pheads div { padding: 5pt 6pt; border-left: .6pt solid #dcdcdc; }
+  .pheads div:first-child { border-left: 0; }
+  .pheads b { display: block; font-family: var(--serif); font-weight: 400; font-size: 10pt; color: var(--ink); line-height: 1.15; }
+  .pheads div > span { display: block; font-size: 7.2pt; color: var(--muted); line-height: 1.25; margin-top: 1pt; }
+  .print-h { font: 600 8.2pt var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); border-bottom: .6pt solid var(--ink); padding-bottom: 2pt; margin: 9pt 0 3pt; }
+  .exp .roles { margin-top: 0; }
+  .role, .edu, .skills { grid-template-columns: 38mm minmax(0, 1fr); gap: 4mm; padding: 4pt 0; border: 0 !important; }
   .role { break-inside: avoid; }
-  .role .side h3, .skills h3, .edu .k { font-size: 10.5pt; }
-  .role .side .title { font-size: 8.6pt; margin-top: 1pt; }
-  .role .side .where, .role .side .when { font-size: 8.2pt; margin-top: 1pt; }
-  .role .intro { margin-bottom: 3pt; color: var(--body); }
-  .role ul { gap: 2.2pt; padding-left: 11pt; }
+  .role .side h3, .skills h3 { font-size: 10.5pt; }
+  .role .side .title { font-size: 8.3pt; margin-top: 1pt; }
+  .role .side .where, .role .side .when { font-size: 7.9pt; margin-top: 1pt; }
+  .role .intro { margin-bottom: 2.5pt; color: var(--body); }
+  .role ul { gap: 2pt; }
+  .role li { padding-left: 9pt; }
+  .role li::before { width: 3.5pt; height: 3.5pt; top: .55em; background: #9a9a9a; }
+  .edu { display: block; padding: 2pt 0 0; }
+  .skillsec .rows { margin-top: 0; }
+  .nw { white-space: nowrap; }
   .chips { gap: 0; }
-  .chips span { border: 0; padding: 0; font-size: 8.9pt; background: none; }
-  .chips span:not(:last-child)::after { content: ","; }
-  .chips span:not(:last-child) { margin-right: 4pt; }
-  .edu { grid-template-columns: minmax(0, 1fr); padding-top: 0; }
-  .edu .k { display: none; }
-  .print-note { font-size: 7.6pt; color: var(--faint); margin-top: 8pt; }
+  .chips > span { border: 0; padding: 0; font-size: 8.45pt; background: none; border-radius: 0; }
+  .chips > span:not(:last-child)::after { content: ","; }
+  .chips > span:not(:last-child) { margin-right: 4pt; }
+  .print-note { font-size: 7.2pt; color: var(--faint); margin-top: 6pt; }
   a[href]::after { content: none; }
 }
 </style>
 </head>
 <body>
 
-<nav class="nav" aria-label="Sections">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><path id="dia" d="M60 0 L120 30 L60 60 L0 30 Z"/></defs>
+</svg>
+
+<nav class="nav screen-only" aria-label="Sections">
   <div class="wrap">
     <a class="brand" href="#top">Jordan Coles</a>
     <ul>
       <li><a href="#headlines">Headlines</a></li>
+      <li><a href="#proud">Proudest work</a></li>
       <li><a href="#story">Story</a></li>
       <li><a href="#bring">What I bring</a></li>
       <li><a href="#experience">Experience</a></li>
@@ -242,12 +300,12 @@ footer a:hover { color: var(--ink); }
   </div>
 </nav>
 
-<header class="hero" id="top">
+<header class="hero screen-only" id="top">
   <div class="wrap">
     <div>
       <div class="eyebrow">London · Consultant · AI deployment</div>
       <h1>Jordan Coles</h1>
-      <p class="tagline">Consultant who delivers complex transformations and impactful workflow solutions for large-caps</p>
+      <p class="tagline">Consultant who delivers complex transformations and impactful workflow solutions for <span class="nw">large-caps</span></p>
       <p class="intro">Six years at Elixirr across product, strategy and delivery in the UK, Europe, East Africa and the US. I sit with senior stakeholders on the why, then build the how with the engineers.</p>
       <div class="actions">
         <a class="btn" href="cv.pdf" download="Jordan Coles CV.pdf"><i data-lucide="download"></i>Download CV</a>
@@ -260,99 +318,128 @@ footer a:hover { color: var(--ink); }
         <a href="https://www.linkedin.com/in/jordanacoles/" target="_blank" rel="noopener"><i data-lucide="linkedin"></i>linkedin.com/in/jordanacoles</a>
       </div>
     </div>
-    <div class="portrait"><img src="assets/jordan-coles.webp" alt="Jordan Coles" width="985" height="776"></div>
+    <div class="visual">
+      <div class="portrait"><img src="assets/jordan-coles.webp" alt="Jordan Coles" width="985" height="776"></div>
+      <div class="stackdeco iso onwhite" aria-hidden="true">
+        <svg viewBox="0 0 120 106"><use href="#dia" y="46" class="l f"/><use href="#dia" y="23" class="l f"/><use href="#dia" y="0" class="l a f"/></svg>
+      </div>
+    </div>
   </div>
 </header>
 
-<section class="band" id="headlines">
+<div class="places screen-only">
   <div class="wrap">
-    <div class="sec-head"><span class="num">01</span><h2>Headlines</h2></div>
-    <div class="tiles">
-      <div class="tile reveal"><div class="n">01</div><div class="big"><span class="ico"><i data-lucide="globe"></i></span><h3>International</h3></div><p>UK &amp; Europe, East Africa, US</p></div>
-      <div class="tile reveal"><div class="n">02</div><div class="big"><span class="ico"><i data-lucide="languages"></i></span><h3>Bilingual</h3></div><p>Technical and commercial</p></div>
-      <div class="tile reveal"><div class="n">03</div><div class="big"><span class="fig" data-count="6">6</span><h3>Resilient</h3></div><p>Complex multi-million transformations</p></div>
-      <div class="tile reveal"><div class="n">04</div><div class="big"><span class="fig" data-count="4">4</span><h3>Forward-deployed</h3></div><p>AI-led workflow solutions</p></div>
-      <div class="tile reveal"><div class="n">05</div><div class="big"><span class="fig" data-count="5">5</span><h3>Commercial</h3></div><p>Value-based strategies</p></div>
-      <div class="tile reveal"><div class="n">06</div><div class="big"><span class="fig" data-count="7">7</span><h3>Hands-on</h3></div><p>Digital products to production</p></div>
+    <span class="lbl">Worked across</span>
+    <span class="pl">London</span><span class="pl">Zurich</span><span class="pl">Kigali</span><span class="pl">Nairobi</span><span class="pl">New York</span>
+  </div>
+</div>
+
+<section class="heads screen-only" id="headlines">
+  <div class="wrap">
+    <h2 class="title reveal">Headlines</h2>
+    <div class="stats" style="margin-top:44px">
+      <div class="stat reveal"><div class="fig"><i data-lucide="globe"></i></div><h3>International</h3><p>UK &amp; Europe, East Africa, US</p></div>
+      <div class="stat reveal"><div class="fig"><i data-lucide="languages"></i></div><h3>Bilingual</h3><p>Technical and commercial</p></div>
+      <div class="stat reveal"><div class="fig" data-count="6">6</div><h3>Resilient</h3><p>Complex <span class="nw">multi-million</span> transformations</p></div>
+      <div class="stat reveal"><div class="fig" data-count="4">4</div><h3><span class="nw">Forward-deployed</span></h3><p><span class="nw">AI-led</span> workflow solutions</p></div>
+      <div class="stat reveal"><div class="fig" data-count="5">5</div><h3>Commercial</h3><p><span class="nw">Value-based</span> strategies</p></div>
+      <div class="stat reveal"><div class="fig" data-count="7">7</div><h3><span class="nw">Hands-on</span></h3><p>Digital products to production</p></div>
     </div>
   </div>
 </section>
 
-<section id="story">
+<section class="proud screen-only" id="proud">
   <div class="wrap">
-    <div class="sec-head"><span class="num">02</span><h2>My story so far</h2></div>
-    <div class="story">
-      <div class="row"><div class="yr">2020</div><p><b>Making my own start.</b> My final year at University ended as Covid began and the graduate market evaporated. I knew differentiation was key, so I taught myself the basics of coding, and Elixirr Digital approached me for a Product Owner role.</p></div>
-      <div class="row"><div class="yr">2020–22</div><p><b>From tech team to commercial lead.</b> While delivering digital products for retail clients, I was asked to take on the commercial side too because, as the business put it, techies don't do commercials well. I doubled the retainer on a loss-making account and closed a profitability gap across a project portfolio within three months.</p></div>
-      <div class="row"><div class="yr">2022–25</div><p><b>Into mainstream consulting.</b> My knack for joining up intellectual strategy with hands-on execution got me noticed and moved across into Elixirr's core consulting business, where the COO voted me ‘most likely to make partner’ at an off-site. I won CFO sign-off on an eight-figure annual headcount model and worked on client programmes in Zurich, Kigali and Nairobi.</p></div>
-      <div class="row"><div class="yr">2025–26</div><p><b>Building the US.</b> I pushed for more international experience and was one of five chosen to transfer for one year to turn the NYC satellite office into a 30-person growth hub, part of the firm's land-and-expand strategy. After the initial year I was asked to stay for a second.</p></div>
-      <div class="row"><div class="yr">Now</div><p><b>Practical AI deployment.</b> I've designed core business workflows with rapid prototyping, led US adoption of Elixirr's internal multi-agent AI platform and won CEO funding for a strategy with 50+ AI-led initiatives. Building agentic solutions is both my day job and what I tinker with in my own time: I built an agentic PowerPoint composer for tailored slides from raw context, replacing standard LLM generation, and an AI running and cycling coach built on deep analytics.</p></div>
-    </div>
-
-    <div class="proud">
-      <div class="flow reveal" aria-hidden="true">
-        <p class="label">Before: planned by hand</p>
-        <div class="lane before">
-          <div class="step"><b>Intake</b>Email and spreadsheets</div>
-          <div class="step"><b>Prioritise</b>Meetings</div>
-          <div class="step"><b>Capacity</b>Manual estimates</div>
-          <div class="step"><b>Plan</b>Annual cycle</div>
-        </div>
-        <div class="arrow"><i data-lucide="arrow-down"></i> Prototype in six weeks</div>
-        <p class="label">After: one AI- and automation-first workflow</p>
-        <div class="lane">
-          <div class="step"><b>Intake</b>Automated where needed</div>
-          <div class="step"><b>Prioritise</b>Shared human review</div>
-          <div class="step"><b>Capacity</b>Dynamic dashboards</div>
-          <div class="step"><b>Plan</b>Pricing model</div>
-        </div>
-        <div class="tags"><span>Live demand</span><span>C-suite reprioritisation</span><span>Annual planning rebuilt</span></div>
+    <div class="panel reveal" aria-hidden="true">
+      <div class="card">
+        <div class="ttl">Demand intake <em>Workflow</em></div>
+        <div class="field"><label>Routing</label><div class="in"><span>Automated where needed</span><i data-lucide="chevron-down"></i></div></div>
+        <div class="field"><label>Review</label><div class="in"><span>Shared human review</span><span class="tog"></span></div></div>
+        <div class="field"><label>Capacity view</label><div class="in"><span>Dynamic dashboards</span><i data-lucide="chevron-down"></i></div></div>
+        <div class="field"><label>Pricing</label><div class="in"><span>Pricing model</span><i data-lucide="chevron-down"></i></div></div>
+        <div class="out"><span><span class="nw">Six-week</span> prototype</span><span>Live demand</span><span>Portfolio reprioritised</span></div>
       </div>
-      <div class="reveal">
-        <div class="eyebrow">The work I'm proudest of</div>
-        <h3>Rebuilding how a major US insurer plans its technology roadmap</h3>
-        <p>The client was planning its annual build roadmap by hand, from demand intake through prioritisation to capacity. As the forward-deployed and discovery lead in a two-person team, I mapped the current state with the tech team, demand managers and COO, then built a prototype in six weeks and ran live demand through it.</p>
-        <p>It was grounded in reality rather than simply adding AI in: automation where needed, shared human review, dynamic dashboards and a pricing model. We then reprioritised the existing eight-figure portfolio with the C-suite and rebuilt annual planning around the workflow.</p>
-      </div>
+      <p class="cap">ILLUSTRATIVE</p>
+    </div>
+    <div class="reveal">
+      <div class="eyebrow">The work I'm proudest of</div>
+      <h3>Rebuilding how a major US insurer plans its technology roadmap</h3>
+      <p>A major US insurer was planning its annual build roadmap by hand, from demand intake through prioritisation to capacity. As the <span class="nw">forward-deployed</span> and discovery lead in a <span class="nw">two-person</span> team, I mapped the current state with the tech team, demand managers and COO, then built a prototype in six weeks and ran live demand through it.</p>
+      <p>It was grounded in reality rather than simply adding AI in: automation where needed, shared human review, dynamic dashboards and a pricing model. We then reprioritised the existing <span class="nw">eight-figure</span> portfolio with the <span class="nw">C-suite</span> and rebuilt annual planning around the workflow.</p>
     </div>
   </div>
 </section>
 
-<section class="band" id="bring">
+<section class="story screen-only" id="story">
   <div class="wrap">
-    <div class="sec-head"><span class="num">03</span><h2>What I bring</h2></div>
-    <div class="bring">
-      <div class="item reveal"><div class="ico"><i data-lucide="target"></i></div><h3>Strategy that lands</h3><p>I can sit with senior stakeholders on the ‘why’ and then work with the engineers on the ‘how’.</p></div>
-      <div class="item reveal"><div class="ico"><i data-lucide="compass"></i></div><h3>Comfort in ambiguity</h3><p>New markets, new technology, undefined problems: that's where I do my best work.</p></div>
-      <div class="item reveal"><div class="ico"><i data-lucide="trending-up"></i></div><h3>Commercial instinct</h3><p>Value cases, headcount models, vendor negotiations, profitable accounts. I think like an owner.</p></div>
-      <div class="item reveal"><div class="ico"><i data-lucide="flame"></i></div><h3>Total commitment</h3><p>When I take something on, I throw everything at getting a great outcome even when it's tough.</p></div>
+    <div class="lead">
+      <div class="eyebrow">Career</div>
+      <h2>My story so far</h2>
+      <p>From a <span class="nw">self-taught</span> start in a Covid graduate market to building agentic solutions for <span class="nw">large-caps</span>.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="sq"></span><span class="yr">2020</span><p><b>Making my own start.</b> My final year at University ended as Covid began and the graduate market evaporated. I knew differentiation was key, so I taught myself the basics of coding, and Elixirr Digital approached me for a Product Owner role.</p></div>
+      <div class="step"><span class="sq"></span><span class="yr">2020–22</span><p><b>From tech team to commercial lead.</b> While delivering digital products for retail clients, I was asked to take on the commercial side too because, as the business put it, techies don't do commercials well. I doubled the retainer on a <span class="nw">loss-making</span> account and closed a profitability gap across a project portfolio within three months.</p></div>
+      <div class="step"><span class="sq"></span><span class="yr">2022–25</span><p><b>Into mainstream consulting.</b> My knack for joining up intellectual strategy with <span class="nw">hands-on</span> execution got me noticed and moved across into Elixirr's core consulting business, where the COO voted me ‘most likely to make partner’ at an <span class="nw">off-site</span>. I won CFO <span class="nw">sign-off</span> on an <span class="nw">eight-figure</span> annual headcount model and worked on client programmes in Zurich, Kigali and Nairobi.</p></div>
+      <div class="step"><span class="sq"></span><span class="yr">2025–26</span><p><b>Building the US.</b> I pushed for more international experience and was one of five chosen to transfer for one year to turn the NYC satellite office into a <span class="nw">30-person</span> growth hub, part of the firm's <span class="nw">land-and-expand</span> strategy. After the initial year I was asked to stay for a second.</p></div>
+      <div class="step"><span class="sq"></span><span class="yr">Now</span><p><b>Practical AI deployment.</b> I've designed core business workflows with rapid prototyping, led US adoption of Elixirr's internal <span class="nw">multi-agent</span> AI platform and won CEO funding for a strategy with 50+ <span class="nw">AI-led</span> initiatives. Building agentic solutions is both my day job and what I tinker with in my own time: I built an agentic PowerPoint composer for tailored slides from raw context, replacing standard LLM generation, and an AI running and cycling coach built on deep analytics.</p></div>
     </div>
   </div>
 </section>
 
-<section id="experience">
+<section class="bring screen-only" id="bring">
+  <div class="wrap">
+    <h2 class="title reveal">What I bring</h2>
+    <p class="sub reveal">Four things I'm consistently trusted with.</p>
+    <div class="cards">
+      <div class="bcard reveal"><div class="n">01</div><h3>Strategy that lands</h3>
+        <svg class="iso" viewBox="0 0 120 106" aria-hidden="true"><use href="#dia" y="46" class="l"/><use href="#dia" y="23" class="l"/><use href="#dia" y="0" class="l a"/></svg>
+        <p>I can sit with senior stakeholders on the ‘why’ and then work with the engineers on the ‘how’.</p></div>
+      <div class="bcard reveal"><div class="n">02</div><h3>Comfort in ambiguity</h3>
+        <svg class="iso" viewBox="0 0 120 106" aria-hidden="true"><use href="#dia" y="46" class="l"/><use href="#dia" y="23" class="l a"/><use href="#dia" y="0" class="l"/></svg>
+        <p>New markets, new technology, undefined problems: that's where I do my best work.</p></div>
+      <div class="bcard reveal"><div class="n">03</div><h3>Commercial instinct</h3>
+        <svg class="iso" viewBox="0 0 120 106" aria-hidden="true"><use href="#dia" y="46" class="l a"/><use href="#dia" y="23" class="l"/><use href="#dia" y="0" class="l"/></svg>
+        <p>Value cases, headcount models, vendor negotiations, profitable accounts. I think like an owner.</p></div>
+      <div class="bcard reveal"><div class="n">04</div><h3>Total commitment</h3>
+        <svg class="iso" viewBox="0 0 120 106" aria-hidden="true"><use href="#dia" y="46" class="l a"/><use href="#dia" y="23" class="l a"/><use href="#dia" y="0" class="l a"/></svg>
+        <p>When I take something on, I throw everything at getting a great outcome even when it's tough.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exp" id="experience">
   <div class="wrap">
     <div class="print-only print-head">
       <h1>Jordan Coles</h1>
-      <p class="tag">Consultant who delivers complex transformations and impactful workflow solutions for large-caps</p>
+      <p class="tag">Consultant who delivers complex transformations and impactful workflow solutions for <span class="nw">large-caps</span></p>
       <p class="contact">London · <a href="mailto:jordan.a.coles@gmail.com">jordan.a.coles@gmail.com</a> · <a href="https://www.linkedin.com/in/jordanacoles/">linkedin.com/in/jordanacoles</a> · bobbyjords.com</p>
+      <div class="pheads" style="display:none">
+        <div><b>International</b><span>UK &amp; Europe, East Africa, US</span></div>
+        <div><b>Bilingual</b><span>Technical and commercial</span></div>
+        <div><b>Resilient</b><span>6 complex <span class="nw">multi-million</span> transformations</span></div>
+        <div><b><span class="nw">Forward-deployed</span></b><span>4 <span class="nw">AI-led</span> workflow solutions</span></div>
+        <div><b>Commercial</b><span>5 <span class="nw">value-based</span> strategies</span></div>
+        <div><b><span class="nw">Hands-on</span></b><span>7 digital products to production</span></div>
+      </div>
     </div>
-    <div class="sec-head"><span class="num">04</span><h2>Experience</h2></div>
+    <h2 class="title screen-only reveal">Experience</h2>
     <p class="print-only print-h">Experience</p>
+    <div class="roles">
 
     <div class="role reveal">
       <div class="side"><h3>Elixirr</h3><div class="title">Management Consultant, US Expansion</div><div class="where">New York</div><div class="when">Jan 2025 – present</div></div>
       <div>
-        <p class="intro">One of five selected to expand Elixirr's US presence, helping grow the New York office from a satellite into a 30-person growth hub while delivering for a developing client base.</p>
+        <p class="intro">One of five selected to expand Elixirr's US presence, helping grow the New York office from a satellite into a <span class="nw">30-person</span> growth hub while delivering for a developing client base.</p>
         <ul>
-          <li><b>Currently orchestrating the ground-up rebuild of a PE-backed logistics platform</b> (forecast eight-figure net saving) as the engagement manager, owning the agents, skills and evals our FDEs and engineers build with, and bridging the client's executives to the delivery team.</li>
-          <li><b>Prototyped an AI- and automation-first portfolio workflow in six weeks,</b> redesigning end to end from intake to commitment for the captive technology delivery arm of a major US insurer.</li>
-          <li><b>Won CEO approval and funding for a multi-year commercial strategy</b> for a North American CPG business unit, including 50+ AI-led workflow initiatives across marketing, product innovation and demand planning; early wins freed ~1,000 hours of capacity.</li>
-          <li><b>Led US adoption of the firm's internal multi-agent orchestration environment,</b> customising agents for live client engagements and materially cutting time-to-deliver.</li>
-          <li><b>Authored the delivery-ready product brief for an AI agritech platform,</b> translating domain experts' operational requirements into a functional and technical specification.</li>
-          <li><b>Helped a carve-out exit transitional IT services</b> by defining standalone enterprise infrastructure and networks while scaling the IT shared-services capability and team.</li>
-          <li><b>Held an implementation vendor accountable on a nine-figure programme,</b> escalating contractual risks, resolving cross-workstream dependencies and keeping data, security, change and reporting teams on track.</li>
-          <li><b>Built and deployed a readiness function</b> with the client's transformation lead: set gate exit criteria, coached the client team and led decision-governance forums.</li>
+          <li><b>Currently orchestrating the <span class="nw">ground-up</span> rebuild of a <span class="nw">PE-backed</span> logistics platform</b> (forecast <span class="nw">eight-figure</span> net saving) as the engagement manager, owning the agents, skills and evals our FDEs and engineers build with, and bridging the client's executives to the delivery team.</li>
+          <li><b>Prototyped an AI- and <span class="nw">automation-first</span> portfolio workflow in six weeks,</b> redesigning end to end from intake to commitment for the captive technology delivery arm of a major US insurer.</li>
+          <li><b>Won CEO approval and funding for a <span class="nw">multi-year</span> commercial strategy</b> for a North American CPG business unit, including 50+ <span class="nw">AI-led</span> workflow initiatives across marketing, product innovation and demand planning; early wins freed ~1,000 hours of capacity.</li>
+          <li><b>Led US adoption of the firm's internal <span class="nw">multi-agent</span> orchestration environment,</b> customising agents for live client engagements and materially cutting <span class="nw">time-to-deliver</span>.</li>
+          <li><b>Authored the <span class="nw">delivery-ready</span> product brief for an AI agritech platform,</b> translating domain experts' operational requirements into a functional and technical specification.</li>
+          <li><b>Helped a <span class="nw">carve-out</span> exit transitional IT services</b> by defining standalone enterprise infrastructure and networks while scaling the IT <span class="nw">shared-services</span> capability and team.</li>
+          <li><b>Held an implementation vendor accountable on a <span class="nw">nine-figure</span> programme,</b> escalating contractual risks, resolving <span class="nw">cross-workstream</span> dependencies and keeping data, security, change and reporting teams on track.</li>
+          <li><b>Built and deployed a readiness function</b> with the client's transformation lead: set gate exit criteria, coached the client team and led <span class="nw">decision-governance</span> forums.</li>
         </ul>
       </div>
     </div>
@@ -361,9 +448,9 @@ footer a:hover { color: var(--ink); }
       <div class="side"><h3>Elixirr</h3><div class="title">Management Consultant</div><div class="where">London, incl. Zurich, Kigali, Nairobi</div><div class="when">Nov 2022 – Jan 2025</div></div>
       <div>
         <ul>
-          <li><b>Secured CFO sign-off on an eight-figure annual headcount model</b> for a post-ERP transformation support and delivery team, then managed the scale-up across the UK, Europe, Africa and the US.</li>
+          <li><b>Secured CFO <span class="nw">sign-off</span> on an <span class="nw">eight-figure</span> annual headcount model</b> for a <span class="nw">post-ERP</span> transformation support and delivery team, then managed the <span class="nw">scale-up</span> across the UK, Europe, Africa and the US.</li>
           <li><b>Managed three of six workstream teams</b> delivering a digital marketing transformation: brand update, content refactor, experience design and technical delivery.</li>
-          <li><b>Partnered with the IT leadership of a global philanthropic foundation</b> to restructure IT security and vendor management, personally identifying six-figure tail-spend inefficiencies and authoring 20 new IT policies.</li>
+          <li><b>Partnered with the IT leadership of a global philanthropic foundation</b> to restructure IT security and vendor management, personally identifying <span class="nw">six-figure</span> <span class="nw">tail-spend</span> inefficiencies and authoring 20 new IT policies.</li>
         </ul>
       </div>
     </div>
@@ -373,7 +460,7 @@ footer a:hover { color: var(--ink); }
       <div>
         <ul>
           <li><b>Doubled a client's annual retainer</b> on a previously unprofitable account by turning activity into a value case, while raising the delivery quality bar for designers and developers.</li>
-          <li><b>Ran a five-person development team</b> end to end as product owner, from brief to launch, on a flagship digital product for a designer homeware brand.</li>
+          <li><b>Ran a <span class="nw">five-person</span> development team</b> end to end as product owner, from brief to launch, on a flagship digital product for a designer homeware brand.</li>
           <li><b>Closed a persistent internal profitability gap</b> across a project portfolio, a 5% uplift in three months, by enforcing a new delivery playbook and changing how costs were tracked and owned.</li>
         </ul>
       </div>
@@ -381,46 +468,53 @@ footer a:hover { color: var(--ink); }
 
     <div class="role reveal">
       <div class="side"><h3>Earlier</h3><div class="when">2018 – 2020</div></div>
-      <div><p>Codecademy, self-taught trainee (2020) · Park Street Partners, intern (2019) · Invesco, intern (2018)</p></div>
+      <div><p>Codecademy, <span class="nw">self-taught</span> trainee (2020) · Park Street Partners, intern (2019) · Invesco, intern (2018)</p></div>
     </div>
 
+    </div>
     <p class="print-only print-h">Education</p>
-    <div class="edu reveal"><div class="k">Education</div><p><b>Cardiff University</b>, BSc Politics &amp; Economics (2:1), 2020</p></div>
+    <div class="edu reveal"><div class="k screen-only">Education</div><p><b>Cardiff University</b>, BSc Politics &amp; Economics (2:1), 2020</p></div>
   </div>
 </section>
 
-<section class="band" id="skills">
+<section class="skillsec" id="skills">
   <div class="wrap">
-    <div class="sec-head"><span class="num">05</span><h2>Skills &amp; tools</h2></div>
+    <h2 class="title screen-only reveal">Skills &amp; tools</h2>
     <p class="print-only print-h">Skills &amp; tools</p>
-    <div class="skills"><h3>Consulting</h3><div class="chips"><span>AI strategy</span><span>Workflow redesign</span><span>Operating model</span><span>Value cases</span><span>Headcount modelling</span><span>Adoption and business readiness</span><span>Vendor management</span><span>Product ownership</span><span>Technical architecture</span><span>Process mapping</span></div></div>
-    <div class="skills"><h3>AI &amp; tools</h3><div class="chips"><span>Claude Code and Codex for agents, skills and evals</span><span>Context engineering</span><span>Multi-agent orchestration</span><span>MCP connectors</span><span>Rapid prototyping</span><span>Copilot</span><span>Power BI</span><span>SAP S/4HANA</span><span>Miro</span></div></div>
+    <div class="rows">
+      <div class="skills"><h3>Consulting</h3><div class="chips"><span>AI strategy</span><span>Workflow redesign</span><span>Operating model</span><span>Value cases</span><span>Headcount modelling</span><span>Adoption and business readiness</span><span>Vendor management</span><span>Product ownership</span><span>Technical architecture</span><span>Process mapping</span></div></div>
+      <div class="skills"><h3>AI &amp; tools</h3><div class="chips"><span>Claude Code and Codex for agents, skills and evals</span><span>Context engineering</span><span><span class="nw">Multi-agent</span> orchestration</span><span>MCP connectors</span><span>Rapid prototyping</span><span>Copilot</span><span>Power BI</span><span>SAP S/4HANA</span><span>Miro</span></div></div>
+    </div>
     <p class="print-only print-note">Client names and exact figures are withheld or rounded for confidentiality. Full detail available in conversation.</p>
   </div>
 </section>
 
-<section id="next">
+<section class="next screen-only" id="next">
   <div class="wrap">
-    <div class="sec-head"><span class="num">06</span><h2>What I'm looking for next</h2></div>
-    <p class="lead reveal">After six years at Elixirr, I'm choosing my next move deliberately. I've loved the work, but I'd rather stretch myself in a team pioneering AI deployment than settle for the corporate ladder. I do my best work where customers need AI to work in production: sitting in discovery, building the prototype and staying until it runs.</p>
+    <div class="eyebrow">What I'm looking for next</div>
+    <p class="lead reveal">After six years at Elixirr, I'm choosing my next move deliberately. I'd rather stretch myself in a team pioneering AI deployment than settle for the corporate ladder, working where customers need AI to work in production: sitting in discovery, building the prototype and staying until it runs.</p>
+    <div class="mini">
+      <a class="btn" href="mailto:jordan.a.coles@gmail.com"><i data-lucide="mail"></i>Get in touch</a>
+      <a class="btn ghost" href="cv.pdf" download="Jordan Coles CV.pdf"><i data-lucide="download"></i>Download CV</a>
+    </div>
   </div>
 </section>
 
-<section class="band" id="beyond">
+<section class="beyond screen-only" id="beyond">
   <div class="wrap">
-    <div class="sec-head"><span class="num">07</span><h2>Beyond work</h2></div>
-    <div class="beyond">
+    <h2 class="title reveal">Beyond work</h2>
+    <p class="sub reveal">I like a hard goal and the training it takes.</p>
+    <div class="pgrid">
       <div class="pass reveal"><div class="ico"><i data-lucide="mountain-snow"></i></div><h3>Backcountry skier</h3><p>Earning the turns</p></div>
       <div class="pass reveal"><div class="ico"><i data-lucide="bike"></i></div><h3>Road cyclist</h3><p>Long days in the saddle</p></div>
-      <div class="pass reveal"><div class="ico"><i data-lucide="timer"></i></div><h3>Runner</h3><p>Sub-90 min half marathon</p></div>
+      <div class="pass reveal"><div class="ico"><i data-lucide="timer"></i></div><h3>Runner</h3><p><span class="nw">Sub-90</span> min half marathon</p></div>
       <div class="pass reveal"><div class="ico"><i data-lucide="book-open"></i></div><h3>Reader</h3><p>A broad range of interests</p></div>
       <div class="pass reveal"><div class="ico"><i data-lucide="users"></i></div><h3>Connector</h3><p>Bringing people together, and a good debate</p></div>
     </div>
-    <p class="beyond-note reveal">I like a hard goal and the training it takes.</p>
   </div>
 </section>
 
-<footer>
+<footer class="screen-only">
   <div class="wrap">
     <p class="redact"><b>Specifics redacted.</b> Client names, exact figures and identifying details are withheld or rounded for confidentiality. The scale is real, and I'm happy to talk through the detail in conversation.</p>
     <div class="links">
@@ -434,34 +528,26 @@ footer a:hover { color: var(--ink); }
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 <script>
   try { lucide.createIcons(); } catch (e) {}
-
-  // Highlight the nav link for the section in view
   var links = Array.prototype.slice.call(document.querySelectorAll('.nav ul a'));
   var byId = {}; links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
   if ('IntersectionObserver' in window) {
     var secObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting && byId[en.target.id]) {
-          links.forEach(function (a) { a.classList.remove('active'); });
-          byId[en.target.id].classList.add('active');
-        }
+        if (en.isIntersecting && byId[en.target.id]) { links.forEach(function (a) { a.classList.remove('active'); }); byId[en.target.id].classList.add('active'); }
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     document.querySelectorAll('section[id]').forEach(function (s) { secObs.observe(s); });
 
-    // Story rows darken as they pass the middle of the screen
     var rowObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { en.target.classList.toggle('active', en.isIntersecting); });
-    }, { rootMargin: '-35% 0px -35% 0px' });
-    document.querySelectorAll('.story .row').forEach(function (r) { rowObs.observe(r); });
+    }, { rootMargin: '-38% 0px -38% 0px' });
+    document.querySelectorAll('.step').forEach(function (r) { rowObs.observe(r); });
 
-    // Gentle fade-in, once
     var revObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); revObs.unobserve(en.target); } });
     }, { rootMargin: '0px 0px -8% 0px' });
     document.querySelectorAll('.reveal').forEach(function (el) { revObs.observe(el); });
 
-    // Headline figures count up when first seen
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var figObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -469,7 +555,7 @@ footer a:hover { color: var(--ink); }
         var el = en.target, end = +el.getAttribute('data-count'), t0 = null;
         figObs.unobserve(el);
         if (reduce) return;
-        function step(t) { if (!t0) t0 = t; var p = Math.min((t - t0) / 700, 1); el.textContent = Math.round(end * p); if (p < 1) requestAnimationFrame(step); }
+        function step(t) { if (!t0) t0 = t; var p = Math.min((t - t0) / 800, 1); el.textContent = Math.round(end * p); if (p < 1) requestAnimationFrame(step); }
         requestAnimationFrame(step);
       });
     }, { threshold: .6 });
