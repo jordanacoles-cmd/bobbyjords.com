@@ -303,6 +303,11 @@ footer .redact b { color: #fff; font-weight: 600; }
   .step { grid-template-columns: 18px minmax(0, 1fr); }
   .step .yr, .step p { grid-column: 2; }
   .flow { padding: 16px; }
+  .flow-top { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .flow-top .tag { white-space: nowrap; }
+  .legend { gap: 6px; }
+  .proj:nth-child(2) .pstats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .proj:nth-child(2) .pstats > div > span { font-size: 11px; line-height: 1.35; display: block; }
   .outcomes { grid-template-columns: minmax(0, 1fr); }
   .nav .btn span { display: none; }
   footer .base { grid-template-columns: minmax(0, 1fr); }
@@ -653,7 +658,7 @@ footer .redact b { color: #fff; font-weight: 600; }
   <div class="wrap">
     <div class="base">
       <p class="redact"><b>Specifics redacted.</b> Client names, exact figures and identifying details are withheld or rounded for confidentiality. The scale is real, and I'm happy to talk through the detail in conversation.</p>
-      <div class="fr"><a class="btn" href="cv.pdf" download="Jordan Coles CV.pdf"><i data-lucide="download"></i>Download CV</a><span>Â© 2026 Jordan Coles</span></div>
+      <div class="fr"><a class="btn" href="cv.pdf" download="Jordan Coles CV.pdf"><i data-lucide="download"></i>Download CV</a><span>&copy; 2026 Jordan Coles</span></div>
     </div>
   </div>
 </footer>
