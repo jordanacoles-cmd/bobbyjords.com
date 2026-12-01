@@ -146,6 +146,57 @@ h2.title { font-family: var(--serif); font-weight: 200; font-size: 44px; line-he
 .outcomes b { display: block; font-family: var(--serif); font-weight: 400; font-size: 20px; color: var(--ink); line-height: 1.2; }
 .outcomes > div > span { font-size: 12.5px; color: var(--muted); }
 
+/* Agent-led redesign grid */
+.rd { display: grid; grid-template-columns: 96px repeat(4, minmax(0, 1fr)); gap: 10px; }
+.rd .chev { --c: #2a2c31; }
+.rd .chev.first { clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%); }
+.rd .lbl { font-family: var(--serif); font-size: 18px; color: var(--ink); align-self: center; line-height: 1.2; }
+.rd .lbl > span { display: block; font: 500 10.5px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); margin-top: 4px; }
+.rd .lbl.after { margin-top: 14px; }
+.rd .old { border: 1px dashed #cfcfd2; background: #fcfcfc; color: #8a8a8a; padding: 12px 14px; font-size: 13px; }
+.rd .new { position: relative; border: 1px solid var(--line); border-top: 3px solid var(--ink); background: #fff; padding: 12px 14px 14px; margin-top: 14px; transition: transform .2s, box-shadow .2s; }
+.rd .new:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,.07); }
+.rd .new::before { content: ""; position: absolute; top: -16px; left: 50%; width: 1px; height: 12px; background: #b9b9bd; }
+.rd .new > b { display: block; color: var(--ink); font-size: 13.5px; font-weight: 600; margin: 8px 0 3px; }
+.rd .new > p { font-size: 13px; color: var(--muted); }
+.t { display: inline-block; font-style: normal; font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 2px 7px; margin-right: 4px; border-radius: 2px; line-height: 1.5; }
+.t.a { background: var(--ink); color: #fff; }
+.t.u { background: #e4e4e7; color: var(--ink); }
+.t.h { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.t.i { background: #f0f0f1; color: #555; }
+.t.e { background: #585b62; color: #fff; }
+.t.c { background: #fff; color: #555; box-shadow: inset 0 0 0 1px #9a9a9a; }
+.legend { display: flex; gap: 8px; align-items: center; font-size: 11.5px; color: var(--muted); flex-wrap: wrap; }
+.legend .t { margin-right: 2px; }
+
+/* Special projects */
+.projects { padding: var(--sec) 0; }
+.pgrid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 44px; }
+.proj { border: 1px solid var(--line); background: #fff; padding: 28px 28px 22px; display: flex; flex-direction: column; }
+.proj h3 { font-family: var(--serif); font-weight: 300; font-size: 27px; line-height: 1.2; color: var(--ink); margin: 0 0 10px; }
+.proj .ph p { color: var(--muted); }
+.pipe { list-style: none; margin: 24px 0 0; padding: 0; }
+.pipe li { position: relative; display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 0 14px; padding-bottom: 16px; }
+.pipe li::before { content: ""; position: absolute; left: 39px; top: 22px; bottom: 2px; width: 1px; background: #d6d6d9; }
+.pipe li:last-child::before { display: none; }
+.pipe li > .t { justify-self: center; align-self: start; margin: 2px 0 0; position: relative; z-index: 1; transition: transform .2s; }
+.pipe li:hover > .t { transform: scale(1.08); }
+.pipe li > div > b { display: block; color: var(--ink); font-size: 14px; font-weight: 600; }
+.pipe li > div > span { display: block; font-size: 13px; color: var(--muted); }
+.pstats { display: flex; gap: 28px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.pstats b { display: block; font-family: var(--serif); font-weight: 300; font-size: 24px; color: var(--ink); line-height: 1.1; }
+.pstats > div > span { font-size: 12px; color: var(--soft); }
+footer .fr { display: flex; align-items: center; gap: 18px; }
+@media (max-width: 860px) {
+  .rd { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .rd > * { order: var(--o); }
+  .rd .lbl, .rd > .sp { display: none; }
+  .rd .chev, .rd .chev.first { clip-path: none; margin-top: 10px; }
+  .rd .old::before { content: "Before: "; font-weight: 600; }
+  .rd .new { margin-top: 6px; }
+  .rd .new::before { display: none; }
+  .pgrid2 { grid-template-columns: minmax(0, 1fr); }
+}
 /* Experience */
 .exp { padding: var(--sec) 0 72px; }
 .exp .roles { margin-top: 40px; }
@@ -291,6 +342,7 @@ footer .redact b { color: #fff; font-weight: 600; }
       <li><a href="#bring">What I bring</a></li>
       <li><a href="#story">Story</a></li>
       <li><a href="#proud">Proudest work</a></li>
+      <li><a href="#projects">Projects</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#beyond">Beyond work</a></li>
@@ -308,9 +360,10 @@ footer .redact b { color: #fff; font-weight: 600; }
         <li><a href="#bring"><span>02</span>What I bring</a></li>
         <li><a href="#story"><span>03</span>My story so far</a></li>
         <li><a href="#proud"><span>04</span>Proudest work</a></li>
-        <li><a href="#experience"><span>05</span>Experience</a></li>
-        <li><a href="#skills"><span>06</span>Skills &amp; tools</a></li>
-        <li><a href="#beyond"><span>07</span>Beyond work</a></li>
+        <li><a href="#projects"><span>05</span>Special projects</a></li>
+        <li><a href="#experience"><span>06</span>Experience</a></li>
+        <li><a href="#skills"><span>07</span>Skills &amp; tools</a></li>
+        <li><a href="#beyond"><span>08</span>Beyond work</a></li>
       </ol>
     </nav>
     <div class="bio">
@@ -397,37 +450,87 @@ footer .redact b { color: #fff; font-weight: 600; }
       <div class="reveal"><span class="eyebrow">The work I'm proudest of</span><h3>Rebuilding how a major US insurer plans its technology roadmap</h3></div>
       <div class="copy reveal">
         <p>The client was planning its annual build roadmap by hand, from demand intake through prioritisation to capacity. As the <span class="nw">forward-deployed</span> and discovery lead in a <span class="nw">two-person</span> team, I mapped the current state with the tech team, demand managers and COO, then built a prototype in six weeks and ran live demand through it.</p>
-        <p>It was grounded in reality rather than simply adding AI in. We then reprioritised the existing <span class="nw">eight-figure</span> portfolio with the <span class="nw">C-suite</span> and rebuilt annual planning around the workflow.</p>
+        <p>We redesigned the workflow around agents and automation rather than adding AI to the old steps, and kept people on the judgement calls. We then reprioritised the existing <span class="nw">eight-figure</span> portfolio with the <span class="nw">C-suite</span> and rebuilt annual planning around it.</p>
       </div>
     </div>
 
     <div class="flow reveal">
-      <div class="flow-top"><span class="tag">AI + automation workflow</span><span class="cap">ILLUSTRATIVE</span></div>
-      <div class="phases">
-        <div class="phase" style="--c:#2a2c31">
-          <div class="chev"><b>1</b>Intake</div>
-          <p class="what">Capture once, route right</p>
-          <div class="ai"><span class="dot">1</span><div><b>Automated intake and routing</b><p>Automation where needed to capture demand once and send it to the right queue.</p></div></div>
-        </div>
-        <div class="phase" style="--c:#45484e">
-          <div class="chev"><b>2</b>Prioritise</div>
-          <p class="what">Rank on evidence</p>
-          <div class="ai"><span class="dot">2</span><div><b><span class="nw">AI-assisted</span> prioritisation</b><p>A consistent ranking of every request, with shared human review on the judgement calls.</p></div></div>
-        </div>
-        <div class="phase" style="--c:#6a6d74">
-          <div class="chev"><b>3</b>Commit</div>
-          <p class="what">Plan against capacity</p>
-          <div class="ai"><span class="dot">3</span><div><b>Dynamic dashboards</b><p>Demand and capacity in one view before anything is committed.</p></div></div>
-          <div class="ai"><span class="dot">4</span><div><b>Pricing model</b><p>The work is costed up front, so <span class="nw">trade-offs</span> are explicit.</p></div></div>
-        </div>
+      <div class="flow-top"><span class="tag"><span class="nw">Agent-led</span> redesign</span><span class="legend"><em class="t a">Agent</em><em class="t u">Automation</em><em class="t h">Human review</em></span></div>
+      <div class="rd">
+        <div class="sp"></div>
+        <div class="chev first" style="--o:10"><b>1</b>Intake</div>
+        <div class="chev" style="--o:20; --c:#3a3c41"><b>2</b>Prioritise</div>
+        <div class="chev" style="--o:30; --c:#4d5056"><b>3</b>Capacity</div>
+        <div class="chev" style="--o:40; --c:#63666d"><b>4</b>Commit</div>
+
+        <div class="lbl">Before<span>By hand</span></div>
+        <div class="old" style="--o:11">Requests arrive by email and spreadsheet, then get chased for missing detail.</div>
+        <div class="old" style="--o:21">Ranked in meetings, with <span class="nw">trade-offs</span> nobody could see.</div>
+        <div class="old" style="--o:31">Capacity checked late, often after work had started.</div>
+        <div class="old" style="--o:41">Quotes and plans rebuilt from scratch every cycle.</div>
+
+        <div class="lbl after">After<span><span class="nw">Agent-led</span></span></div>
+        <div class="new" style="--o:12"><em class="t a">Agent</em><b>Intake agent</b><p>Guides the requester, checks the request is complete and routes it to the right pathway.</p></div>
+        <div class="new" style="--o:22"><em class="t a">Agent</em><em class="t h">Human review</em><b>Scoring agent</b><p>Scores every request against weighted criteria with a written rationale. People review, and any override is recorded with its reason.</p></div>
+        <div class="new" style="--o:32"><em class="t u">Automation</em><b>Live capacity view</b><p>Demand, priority and team capacity in one dashboard before anything is committed.</p></div>
+        <div class="new" style="--o:42"><em class="t u">Automation</em><b>Pricing and handoff</b><p>Work is costed with a pricing model and handed on as one reusable record.</p></div>
       </div>
       <div class="principle"><span>Design principle</span>Automate the repeatable work, and keep people on the judgement calls.</div>
       <div class="outcomes">
         <div><b>6 weeks</b><span>Discovery to working prototype</span></div>
-        <div><b>Live demand</b><span>Run through the workflow</span></div>
+        <div><b>Live backlog</b><span>Real demand scored and ranked</span></div>
+        <div><b><span class="nw">Stress-tested</span></b><span>Scoring weights tested for stable rankings</span></div>
         <div><b><span class="nw">Eight-figure</span></b><span>Portfolio reprioritised with the <span class="nw">C-suite</span></span></div>
-        <div><b>Annual plan</b><span>Rebuilt around the workflow</span></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="projects screen-only" id="projects">
+  <div class="wrap">
+    <h2 class="title reveal">Special projects</h2>
+    <p class="sub reveal">Things I build in my own time with agents, evals and tests, from an idea to something I use every week.</p>
+    <div class="pgrid2">
+      <article class="proj reveal">
+        <div class="ph">
+          <span class="eyebrow">Agentic deck composer</span>
+          <h3>Raw context in, a tailored deck out</h3>
+          <p>Turns notes, transcripts and source documents into a deck for a specific audience. Instead of <span class="nw">one-shot</span> LLM generation, a chain of specialist agents each does one job, with a check before the next step.</p>
+        </div>
+        <ol class="pipe">
+          <li><em class="t i">Input</em><div><b>Raw context</b><span>Notes, transcripts and source documents</span></div></li>
+          <li><em class="t a">Agent</em><div><b>Research and synthesis</b><span>Every claim logged against its source</span></div></li>
+          <li><em class="t a">Agent</em><div><b>Storyline</b><span>One message per slide; the titles read as the argument</span></div></li>
+          <li><em class="t a">Agent</em><div><b>Design</b><span>Applies a design system for the audience</span></div></li>
+          <li><em class="t e">Eval</em><div><b>Independent reviewer</b><span>Scores evidence, quality and confidentiality against rubrics</span></div></li>
+          <li><em class="t h">Human</em><div><b>Approve and release</b><span>Nothing ships without a passed review and my <span class="nw">sign-off</span></span></div></li>
+        </ol>
+        <div class="pstats">
+          <div><b><span class="nw">Rubric-scored</span></b><span>Independent review</span></div>
+          <div><b><span class="nw">Source-traced</span></b><span>Every claim</span></div>
+          <div><b>Versioned</b><span>Tested, pinned core</span></div>
+        </div>
+      </article>
+
+      <article class="proj reveal">
+        <div class="ph">
+          <span class="eyebrow">Sweetspot</span>
+          <h3>A running and cycling coach that shows its working</h3>
+          <p>Takes a Strava activity, computes every number in tested code, then has specialist agents interpret it and a critic argue with them. The LLM only narrates the finished verdicts, and it may not introduce a number.</p>
+        </div>
+        <ol class="pipe">
+          <li><em class="t i">Input</em><div><b>Strava activity</b><span>Streams, laps and declared zones</span></div></li>
+          <li><em class="t u">Code</em><div><b>Deterministic compute</b><span>Every metric in tested Python, cached once</span></div></li>
+          <li><em class="t a">Agents</em><div><b>Seven specialists</b><span>Session, execution, power, heart rate, zones, history and environment</span></div></li>
+          <li><em class="t c">Critic</em><div><b>Challenge the verdicts</b><span>Offers duller explanations: heat, pacing, sensors, fuelling</span></div></li>
+          <li><em class="t h">Output</em><div><b>Cited report and dashboard</b><span>Every estimate carries a confidence band</span></div></li>
+        </ol>
+        <div class="pstats">
+          <div><b>215</b><span>Tests</span></div>
+          <div><b>9</b><span>Agents, critic included</span></div>
+          <div><b>0</b><span>Numbers from an LLM</span></div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -529,17 +632,9 @@ footer .redact b { color: #fff; font-weight: 600; }
 
 <footer class="screen-only">
   <div class="wrap">
-    <div class="cta">
-      <p>Let's talk.</p>
-      <div class="btns">
-        <a class="btn" href="mailto:jordan.a.coles@gmail.com"><i data-lucide="mail"></i>jordan.a.coles@gmail.com</a>
-        <a class="btn ghost" href="https://www.linkedin.com/in/jordanacoles/" target="_blank" rel="noopener"><i data-lucide="linkedin"></i>LinkedIn</a>
-        <a class="btn ghost" href="cv.pdf" download="Jordan Coles CV.pdf"><i data-lucide="download"></i>Download CV</a>
-      </div>
-    </div>
     <div class="base">
       <p class="redact"><b>Specifics redacted.</b> Client names, exact figures and identifying details are withheld or rounded for confidentiality. The scale is real, and I'm happy to talk through the detail in conversation.</p>
-      <span>© 2026 Jordan Coles</span>
+      <div class="fr"><a class="btn" href="cv.pdf" download="Jordan Coles CV.pdf"><i data-lucide="download"></i>Download CV</a><span>Â© 2026 Jordan Coles</span></div>
     </div>
   </div>
 </footer>
